@@ -10,7 +10,7 @@
 ```python
 # Создаем собственный класс CmdFap унаследованный от Command
 
-class CmdFap(Command):
+class CmdTelebon(Command):
         # название команды
         key = "телебонькать"
         # так же команду можно вызывать через alias, алиасом может быть несколько
@@ -50,4 +50,45 @@ class CmdFap(Command):
                 # Сообщение в локацию, что бы все увидели кто на кого телебонькает
                 string = "%s фапает на %s." % (caller.name, target.name)           
                 caller.location.msg_contents(string, exclude=[caller,target])
+```
+
+Добавляем этот класс в файл 
+```
+mudach/commands/command.py
+```
+
+Далее, открываем файл 
+```
+mudach/commands/default_cmdsets.py
+```
+
+Ищем класс 
+```
+PlayerCmdSet
+```
+
+Этот класс отвечает за набор команд, доступный игроку и добавляем нашу кастномную команду телебонить в метод 
+at_cmdset_creation
+```python
+импортируем команду из файла commands.py
+from commands.command import CmdTelebon
+
+class PlayerCmdSet(default_cmds.PlayerCmdSet):
+    """
+    This is the cmdset available to the Player at all times. It is
+    combined with the `CharacterCmdSet` when the Player puppets a
+    Character. It holds game-account-specific commands, channel
+    commands, etc.
+    """
+    key = "DefaultPlayer"
+
+    def at_cmdset_creation(self):
+        """
+        Populates the cmdset
+        """
+        super(PlayerCmdSet, self).at_cmdset_creation()
+        #
+        # Добавляем возможность Игроку пользоваться командой телебонь
+        #
+        self.add(cmdTelebon())
 ```
