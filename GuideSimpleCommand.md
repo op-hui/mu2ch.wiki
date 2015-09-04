@@ -70,7 +70,7 @@ PlayerCmdSet
 Этот класс отвечает за набор команд, доступный игроку и добавляем нашу кастномную команду телебонить в метод 
 at_cmdset_creation
 ```python
-импортируем команду из файла commands.py
+#импортируем команду из файла commands.py
 from commands.command import CmdTelebon
 
 class PlayerCmdSet(default_cmds.PlayerCmdSet):
