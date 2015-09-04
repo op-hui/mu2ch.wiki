@@ -8,5 +8,5 @@
 
 
 Управление сервером:
-  * [Создание собственного сервера у себя на ПК с нашим манямирком] Linux/Windows(https://github.com/op-hui/mu2ch-ci)
+  * [Создание собственного сервера у себя на ПэКе с нашим манямирком](https://github.com/op-hui/mu2ch-ci) под Linux/Windows
   * [Система прав для игрока](https://github.com/op-hui/mu2ch/blob/master/guide/admin.md)
