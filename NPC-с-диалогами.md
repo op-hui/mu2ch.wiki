@@ -6,24 +6,23 @@
 
 Все нужные модули уже подключены но всякий случай тебе понадобиться:
 
-    from evennia.contrib import menusystem
+from evennia.contrib import menusystem
 
 Далее создаем нашему NPC свой класс и метод срабатывающий при создании NPC:
-
-    class T_Abu(DefaultObject):
-    """
-    This implements a simple Object using the talk command and using the
-    conversation defined above. .
-    """	
-
-    def at_object_creation(self):
-        "This is called when object is first created."
-        # store the conversation.
+```python
+class T_Abu(DefaultObject):
+"""
+This implements a simple Object using the talk command and using the
+conversation defined above. .
+"""	
+def at_object_creation(self):
+"This is called when object is first created."
+```
 
 Этот класс мы будем в дальнейшем присваивать создаваемым нами объектам.
 
 Далее строим сам диалог:
-
+```python
     class T_Abu(DefaultObject):
     """
     This implements a simple Object using the talk command and using the
@@ -53,6 +52,7 @@
                  "keywords": None,
                  "callback": None},
         }
+```
 Поясняю за структуру. Диалог состоит из веток. В каждой ветке есть текст от npc, привязка к другим веткам и список вариантов ответа. Вариант привязывается к ветке по средствам двух массивов - Links и LinksTexts. Номер ветки в массиве Links будет соответствовать варианту ответа из массива LinksTexts. При выборе например первого варианта будет запущена ветка по первой ссылке. Надеюсь вы поняли. И так расписываем все ветки.
 
     "START" - имя ветки. Обязательная ветка. Первая ветка, которая будет показана при начале разговора. Далее идет массив ее параметров.
@@ -64,14 +64,14 @@
     "END" - заканчивает диалог
 
 Когда наш диалог расписан. Задаем нашему npc этот диалог и описание.
-
+```python
      self.db.conversation = CONV
      self.db.desc = "Это Абу. Он шатает Макабу."
-
+```
 Теперь в заходим в игру и тестим.
-
+```python
      @create/drop Абу:npc.T_Abu
-
+```
 Что бы поговорить с ним нужно использовать команду
  
      talk Абу
@@ -82,14 +82,14 @@
 Теперь нужно сделать чтобы Абу шатал Макабу. Данная диалоговая система поддерживает выполнение команд при выборе варианта.
 
 подключаем модули
-
+```python
     from evennia import Command, CmdSet, utils
     from evennia.contrib import menusystem
     from evennia import create_object
     from evennia import DefaultObject, CmdSet
-
+```
 Создаем новую команду для нашего Абу. Этой командой он будет забирать у нас макабу. Класс наследуется от класса Command. Про поле key поясню отдельно:
-
+```python
     class CmdMakabuShatal(Command):
 
 	key="1"
@@ -113,11 +113,11 @@
                         makaba.db.desc = "Абу пошатал эту макабу"  
                         makaba.move_to(caller,quiet=True)
                         self.menutree.goto("i2")
-
+```
 Готово
 
 Теперь модифицируем наши ветки диалога. Тут вступают в дело еще два параметра SelectCmds и KeyWords. При указании команд для варианта выбора работает тот же принцип что и c ссылками. Варианты где нет команд помечаются "None" Также keyWord для команды должен совпадать с полем команды key(желательно использовать цифры):
-
+```python
     	CONV = {"START": {"text": "Привет анон. Я %s. Добро пожаловать на Мудач. Снова. Есть макаба пошатать?" % self.key,
                   "links": ["i1", "END"],
                   "linktexts": ["Дать макабу пошатать",
@@ -136,7 +136,7 @@
                  "keywords": None,
                  "callback": None},
         }
-
+```
 ...
 PROFIT
 Удаляем старого Абу, так как у него храниться еще старый диалог.
