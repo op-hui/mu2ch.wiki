@@ -9,7 +9,7 @@
     from evennia.contrib import menusystem
 
 Далее создаем нашему NPC свой класс и метод срабатывающий при создании NPC:
-
+```python
     class T_Abu(DefaultObject):
     """
     This implements a simple Object using the talk command and using the
@@ -19,11 +19,11 @@
     def at_object_creation(self):
         "This is called when object is first created."
         # store the conversation.
-
+```
 Этот класс мы будем в дальнейшем присваивать создаваемым нами объектам.
 
 Далее строим сам диалог:
-
+```python
     class T_Abu(DefaultObject):
     """
     This implements a simple Object using the talk command and using the
@@ -52,7 +52,7 @@
                                "Ясно. Пока"],
                  "keywords": None,
                  "callback": None},
-        
+```        
 
 Поясняю за структуру. Диалог состоит из веток. В каждой ветке есть текст от npc, привязка к другим веткам и список вариантов ответа. Вариант привязывается к ветке по средствам двух массивов - Links и LinksTexts. Номер ветки в массиве Links будет соответствовать варианту ответа из массива LinksTexts. При выборе например первого варианта будет запущена ветка по первой ссылке. Надеюсь вы поняли. И так расписываем все ветки.
 
@@ -66,8 +66,10 @@
 
 Когда наш диалог расписан. Задаем нашему npc этот диалог и описание.
 
+```python
      self.db.conversation = CONV
      self.db.desc = "Это Абу. Он шатает Макабу."
+```
 
 Теперь в заходим в игру и тестим.
 
