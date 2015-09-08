@@ -67,6 +67,7 @@ def at_object_creation(self):
 ```python
      self.db.conversation = CONV
      self.db.desc = "Это Абу. Он шатает Макабу."
+     self.db.npc = True
 ```
 Теперь в заходим в игру и тестим.
 ```python
