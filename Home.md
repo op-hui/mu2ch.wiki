@@ -16,6 +16,7 @@
   * [Как создать свою команду](https://github.com/op-hui/mu2ch/wiki/GuideSimpleCommand)
   * [Как создать собственного NPC](https://github.com/op-hui/mu2ch/blob/master/guide/npc.md)
   * [Как создать NPC с диалогом](https://github.com/op-hui/mu2ch/wiki/NPC-%D1%81-%D0%B4%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0%D0%BC%D0%B8)
+  * [Дебаг](https://github.com/op-hui/mu2ch/wiki/%D0%94%D0%B5%D0%B1%D0%B0%D0%B3-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BE%D0%B2)
 
 
 Управление сервером:
