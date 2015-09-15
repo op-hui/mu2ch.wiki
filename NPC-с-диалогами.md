@@ -10,20 +10,20 @@ from evennia.contrib import menusystem
 
 Далее создаем нашему NPC свой класс и метод срабатывающий при создании NPC:
 ```python
-class T_Abu(DefaultObject):
-"""
-This implements a simple Object using the talk command and using the
-conversation defined above. .
-"""	
-def at_object_creation(self):
-"This is called when object is first created."
+class T_Abu(simpleNPC:
+    """
+    This implements a simple Object using the talk command and using the
+    conversation defined above. .
+    """	
+    def at_object_creation(self):
+         "This is called when object is first created."
 ```
 
 Этот класс мы будем в дальнейшем присваивать создаваемым нами объектам.
 
 Далее строим сам диалог:
 ```python
-    class T_Abu(DefaultObject):
+class T_Abu(simpleNPC):
     """
     This implements a simple Object using the talk command and using the
     conversation defined above. .
